@@ -200,7 +200,7 @@ class Optimizer(Engine):
         # stopping criteria
         self.target_fitness: float | None = None
 
-        self.X0 = None
+        self.X0: tuple | list[tuple] | np.ndarray | int = None
         self.sampler = None
         self._seed = None
         self._sampler_method = None
@@ -683,24 +683,42 @@ class Optimizer(Engine):
         """
 
         if self.X0 is not None:
-            assert isinstance(self.X0, tuple) or isinstance(self.X0, list) or isinstance(self.X0, int), \
-                "optimizer.X0 should be tuple, list of tuples, or integer"
+            assert isinstance(self.X0, tuple) or isinstance(self.X0, list) or \
+                   isinstance(self.X0, np.ndarray) or isinstance(self.X0, int), \
+                "optimizer.X0 should be a tuple, list of tuples, 1d/2d ndarray or integer"
 
             if isinstance(self.X0, tuple):
                 assert len(self.X0) == self.dimensions, \
-                    "optimizer.X0 should be tuple of length equal to optimizer.dimensions"
+                    "optimizer.X0 should be of length equal to optimizer.dimensions"
                 self._initial_candidates = [Candidate(**self._candidate_init_info)]
                 self._initial_candidates[0].X = self.X0
 
-            if isinstance(self.X0, list):
+            elif isinstance(self.X0, list):
                 self._initial_candidates = []
                 for x0 in self.X0:
                     assert len(x0) == self.dimensions and isinstance(x0, tuple), \
-                        "optimizer.X0 should be list of tuples of length equal to optimizer.dimensions"
+                        "optimizer.X0 should be a list of tuples of length equal to optimizer.dimensions"
                     self._initial_candidates.append(Candidate(**self._candidate_init_info))
                     self._initial_candidates[-1].X = x0
 
-            if isinstance(self.X0, int):
+            elif isinstance(self.X0, np.ndarray):
+                self._initial_candidates = []
+                match len(np.shape(self.X0)):
+                    case 1:
+                        assert len(self.X0) == self.dimensions, \
+                            "optimizer.X0 should be of length equal to optimizer.dimensions"
+                        self._initial_candidates.append(Candidate(**self._candidate_init_info))
+                        self._initial_candidates[0].X = tuple(self.X0.tolist())
+                    case 2:
+                        for x0 in self.X0:
+                            assert len(x0) == self.dimensions, \
+                                "optimizer.X0 should be a 2d array with rows of length equal to optimizer.dimensions"
+                            self._initial_candidates.append(Candidate(**self._candidate_init_info))
+                            self._initial_candidates[-1].X = tuple(x0.tolist())
+                    case _:
+                        assert False, "optimizer.X0 should be a 1d/2d ndarray"
+
+            elif isinstance(self.X0, int):
                 assert self.X0 > 0, \
                     "optimizer.X0 should be a positive integer"
                 n = self.X0

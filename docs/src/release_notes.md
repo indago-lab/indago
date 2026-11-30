@@ -12,6 +12,7 @@ Released on ????-??-??
 
 ### Improvements
 - Fixed some issues in DE methods implementation (should produce better performance)
+- Optimizer.X0 can now be given as ndarray again
 ### Bug fixes
 - Fixed missing README text on PyPI project page
 

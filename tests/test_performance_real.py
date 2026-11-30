@@ -48,7 +48,7 @@ def test_PSO_defaults() -> None:
 def test_PSO_defaults_1D_X0() -> None:
     description = 'PSO defaults, 1D X0'
     optimizer = PSO()
-    optimizer.X0 = tuple(np.ones(DIM))
+    optimizer.X0 = np.ones(DIM)
     optimizer.max_evaluations = MAXEVAL // 4  # reducing linux/windows numerical discrepancy accumulation
     expected_result = 2.4008935767598216
     tolerance = TOL
@@ -59,7 +59,7 @@ def test_PSO_defaults_1D_X0() -> None:
 def test_PSO_defaults_2D_X0() -> None:
     description = 'PSO defaults, 2D X0'
     optimizer = PSO()
-    optimizer.X0 = [tuple(1*np.ones(DIM)), tuple(2*np.ones(DIM)), tuple(3*np.ones(DIM))]
+    optimizer.X0 = np.array([1 * np.ones(DIM), 2 * np.ones(DIM), 3 * np.ones(DIM)])
     optimizer.max_evaluations = MAXEVAL // 4  # reducing linux/windows numerical discrepancy accumulation
     expected_result = 2.9435320548605284
     tolerance = TOL
