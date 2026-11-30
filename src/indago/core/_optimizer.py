@@ -86,14 +86,15 @@ class Optimizer(Engine):
         Maximum allowed time (in seconds) to be used in the optimization process. Default: ``None``.
     best : Candidate
         The best candidate state insofar encountered in the optimization process.
-    X0 : tuple, list of tuples, or int
-        Starting point(s) for the optimization. A tuple of variables, or a list of tuples of variables,
-        with each row representing one design vector. If int, represents the number of random candidates generated
-        at the start of optimization. Each method embeds these candidates, fully or partially, in its
-        initial population, swarm, or starting points. Initial candidates are selected in order of their fitness.
+    X0 : tuple, list of tuples, ndarray or int
+        Starting point(s) for the optimization. A single design vector given as tuple or ndarray,
+        or a list of tuples or 2d ndarray, with each element/row representing one design vector.
+        If int, represents the number of candidates taken from the pregenerated solutions.
+        Optimizer embeds these candidates, fully or partially, in its initial population, swarm, or starting points.
+        Initial candidates are selected in order of their fitness.
     _initial_candidates : ndarray
         Private array of candidates populated and evaluated according to given Optimizer.X0 parameter.
-        The array is adopted in each method for establishing initial population, swarm, or starting point.
+        The array is adopted in the optimizer for establishing initial population, swarm, or starting point.
     _evaluated_candidates : ndarray of Candidate
         Private array used as a buffer of evaluated candidates in current iteration. Enables forwarding a list of all
         evaluated candidates in an interation to be forwarded to post_iteration_processing function even if multiple
