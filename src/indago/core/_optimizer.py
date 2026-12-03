@@ -1475,7 +1475,7 @@ class Optimizer(Engine):
 
                 ax_x.plot(E, X, lw=lw, ls='-',
                           label=f'$x_{{{i + 1}}}$' if self.dimensions < 15 else None)
-            ax_x.set_ylabel(r'$\mathbf{Optimization~variables}$\n(norm lin scale)')
+            ax_x.set_ylabel(r'$\mathbf{Optimization~variables}$' + '\n(norm lin scale)')
             ax_x.set_yticks([0, 1], 'LB UB'.split())
             ax_x.set_xlim(E.min(), E.max())
             ax_x.set_ylim(0, 1)
@@ -1501,7 +1501,7 @@ class Optimizer(Engine):
                 # O = 100 * (self.history['O'][:, i] - f_min) / (f_max - f_min)
                 ax_o.plot(E, O, lw=1, label=self.objective_labels[i])
 
-            ax_o.set_ylabel(r'$\mathbf{Objectives}$\n(lin scale)')
+            ax_o.set_ylabel(r'$\mathbf{Objectives}$' + '\n(lin scale)')
             ax_o.set_xlim(E.min(), E.max())
             # ax_o.set_ylim(0, 1)
             ax_o.set_facecolor("snow")
@@ -1534,7 +1534,7 @@ class Optimizer(Engine):
                 ax_c.plot(E[:i_feasible], C[:i_feasible], ls='-', dashes=(1.5, 0.8), lw=2, c='orangered', ms=3)
 
             ax_c.plot([], [], ls=':', lw=2, c='r', label='Unfeasible')
-            ax_c.set_ylabel(r'$\mathbf{Constraints}$\n(sym log scale)')
+            ax_c.set_ylabel(r'$\mathbf{Constraints}$' + '\n(sym log scale)')
             ax_c.set_xlim(E.min(), E.max())
             # ax_o.set_ylim(0, 1)
             # print(f'{self.history["C"]=}')
@@ -1562,7 +1562,7 @@ class Optimizer(Engine):
         # Plot fitness
         if ax_f:
             ax_f.set_xlabel('Evaluations')
-            ax_f.set_ylabel(r'$\mathbf{Fitness}$\n(norm log scale)')
+            ax_f.set_ylabel(r'$\mathbf{Fitness}$' + '\n(norm log scale)')
             ax_f.set_facecolor("snow")
             ax_f.spines['right left'.split()].set_visible(False)
             ax_f.spines['top bottom'.split()].set_linewidth(0.5)

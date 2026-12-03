@@ -18,6 +18,14 @@ Released on ????-??-??
 
 ***
 
+## Indago 0.7.2
+
+Released on XXXX-YYY-ZZZ
+
+- Fixing new line issue in convergence plot axis labels 
+
+***
+
 ## Indago 0.7.1
 
 Released on 2026-11-09
