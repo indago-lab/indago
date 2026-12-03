@@ -607,9 +607,9 @@ class Optimizer(Engine):
             best = str(self.best.X)
             label_len = max([len(lbl) for lbl in \
                              (self.objective_labels + self.constraint_labels)]) + 2
-            if self.objectives > 1:
-                for o, o_label in zip(self.best.O, self.objective_labels):
-                    best += '\n[magenta]' + f'{o_label}: '.rjust(label_len) + f'{o:12.5e} [/magenta]'
+
+            for o, o_label in zip(self.best.O, self.objective_labels):
+                best += '\n[magenta]' + f'{o_label}: '.rjust(label_len) + f'{o:12.5e} [/magenta]'
             for c, c_label in zip(self.best.C, self.constraint_labels):
                 if c <= 0:
                     best += '\n[green]' + f'{c_label}: '.rjust(
@@ -891,9 +891,8 @@ class Optimizer(Engine):
             line += f', eval: {self.eval:10d}'
             if self.max_evaluations:
                 line += f'/{self.max_evaluations}'
-            if self.objectives > 1:
-                for io, ol in enumerate(self.objective_labels):
-                    line += f', {ol}: [cyan]{self.best.O[io]}[/cyan]'
+            for io, ol in enumerate(self.objective_labels):
+                line += f', {ol}: [cyan]{self.best.O[io]}[/cyan]'
             for cl, cv in zip(self.constraint_labels, self.best.C):
                 if cv > 0:
                     line += f', {cl}: [green bold]{cv}[/green bold]'

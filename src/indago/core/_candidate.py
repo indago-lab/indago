@@ -435,10 +435,7 @@ class Candidate:
         attributes.append(('X', self.X))
 
         for var, value in attributes:
-            if var == 'O':
-                if value.size > 1:
-                    table.add_row(var, np.array_str(value))
-            elif not var.startswith('_'):
+            if not var.startswith('_'):
                 if isinstance(value, (int, float, str, bool)):
                     table.add_row(var, str(value))
                 elif isinstance(value, (list, tuple, dict)) and len(value) > 0:
